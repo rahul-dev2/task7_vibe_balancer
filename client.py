@@ -2,7 +2,7 @@ import requests
 import concurrent.futures
 import time
 
-URL = "http://127.0.0.1:8000/work?delay=3"
+URL = "http://127.0.0.1:8000/work?delay=10"
 
 
 def send_request(request_id):
@@ -16,7 +16,7 @@ def send_request(request_id):
 
     return {
         "request_id": request_id,
-        "server": data["backend_response"]["server"],
+        "server": data["backend_response"]["server"] if "backend_response" in data else "ERROR",
         "time_taken": round(end - start, 2)
     }
 
